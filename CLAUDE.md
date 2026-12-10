@@ -2,72 +2,72 @@
 
 Guidance for AI assistants working in this repository.
 
-## Current state
+## Project
 
-As of this writing the repository is a **fresh scaffold**: the only tracked
-file besides this one is `README.md` (a single heading), from one
-"Initial commit" on `main`. There is no source code, build tooling,
-package manifest, tests or CI yet.
+A marketing website for a **domestic cleaning company in Birmingham, UK**.
+Its job is to win local customers: explain the services, show the areas
+covered, build trust, and make it easy to ask for a quote by phone, email
+or WhatsApp.
 
-Before you act on anything below, check what exists now
-(`git ls-files`, `git log --oneline`): if the repository has grown, update
-this file so it describes the real structure, not the planned one.
+The business details are not decided yet. Every unknown fact is a
+placeholder in square brackets, such as `[Company Name]`, `[0121 000 0000]`
+or `[£XX]`. **Never invent real-looking business facts**: names, phone
+numbers, prices, reviews, insurance, DBS checks, awards or years in
+business. Leave a placeholder and list it for the owner to fill in.
 
-## Project purpose
-
-`odin-landing-page` is, by its name, the **Landing Page** project from
-The Odin Project's Foundations curriculum: a static, single-page website
-built from scratch with plain HTML and CSS to practise layout with
-**Flexbox**. It is a learning project, so the code should stay simple
-and readable, and the owner should be able to understand every line.
-
-## Expected structure
-
-No files exist yet; this is the conventional layout for this project.
-Follow it unless the owner chooses otherwise.
+## Structure
 
 ```
-odin-landing-page/
-├── index.html      # The single page (header, hero, info, quote, call to action, footer)
-├── styles.css      # All styling, linked from index.html
-├── images/         # Image assets referenced by the page (optional)
-├── README.md       # Short project description / reflection
-└── CLAUDE.md       # This file
+index.html    # The whole site: one page with sections (see below)
+styles.css    # All styling
+script.js     # Mobile menu, footer year, quote form -> email
+README.md     # Short project description
+CLAUDE.md     # This file
 ```
 
-## Development workflow
+Sections of `index.html`, in order, each with an `id` used by the nav:
+header/nav, `#home` (hero), `#services`, `#why-us`, `#how-it-works`,
+`#areas`, `#quote` (contact + quote form), footer.
 
-- **No build step and no dependencies.** Open `index.html` in a browser,
-  or serve the folder (`python3 -m http.server`) to preview.
-- **No test suite.** Verify changes by viewing the page; in this cloud
-  environment Playwright and Chromium are pre-installed if a screenshot
-  check is useful.
-- **Deployment**, if wanted, is typically GitHub Pages from `main`
-  (repository root). Don't set it up unless asked.
+## Development
+
+- **No build step, no dependencies.** Open `index.html` in a browser, or
+  run `python3 -m http.server` and visit http://localhost:8000.
+- **No test suite.** Check changes by viewing the page at phone width
+  (about 375px) and desktop width (about 1280px). Playwright and Chromium
+  are pre-installed in the cloud environment for screenshots.
+- **Hosting**: static, so GitHub Pages, Netlify or similar. Not set up yet.
+- The quote form has no server: `script.js` turns it into a pre-filled
+  email (`mailto:`). If a form service (e.g. Formspree, Netlify Forms) is
+  chosen later, replace that and update this file.
 
 ## Conventions
 
-- **Plain HTML5 and CSS only.** No frameworks (Bootstrap, Tailwind),
-  preprocessors or JavaScript unless the owner asks: the exercise is to
-  write layout by hand.
-- **Flexbox for layout.** Avoid CSS Grid, floats and absolute
-  positioning for the main layout; Flexbox is the skill being practised.
-- **Semantic markup**: `<header>`, `<main>`, `<section>`, `<footer>`,
-  a single `<h1>`, ordered headings, `alt` text on every image.
-- **Readable CSS**: two-space indentation, class selectors with
-  descriptive kebab-case names (`.hero-text`, `.info-card`), related
-  rules grouped by page section, colours and fonts kept consistent
-  (CSS custom properties on `:root` are fine).
-- **Assets**: keep images in `images/`, use relative paths, and keep
-  file sizes small. Credit third-party images in the README.
-- **Keep it a learner's project**: prefer small, explained changes over
-  large rewrites, and don't add tooling (linters, bundlers, package.json)
-  unless requested.
+- **Audience**: homeowners and tenants in Birmingham. Plain, friendly,
+  trustworthy wording; short sentences; no jargon.
+- **UK English and formats**: colour, organise, enquiry; £ prices;
+  0121 phone numbers; UK postcodes (B13, B15...).
+- **Mobile first.** Most visitors are on phones. Phone numbers are
+  `tel:` links, and a call/quote button is always easy to reach.
+- **Plain HTML, CSS and a little vanilla JavaScript.** No frameworks,
+  build tools or npm unless the owner asks. The site must work with
+  JavaScript turned off (except the form-to-email step).
+- **Semantic, accessible HTML**: one `<h1>`, ordered headings, `alt` text
+  on images, labels on every form field, visible focus styles, good
+  colour contrast.
+- **CSS**: design tokens (colours, fonts, spacing) are custom properties
+  on `:root` in `styles.css`; change them there, not in individual rules.
+  Two-space indentation, kebab-case class names (`.service-card`).
+  Flexbox and Grid are both fine.
+- **Local SEO**: keep the `<title>`, meta description and headings
+  mentioning "cleaning" and "Birmingham"; keep the LocalBusiness JSON-LD
+  in `<head>` in step with the visible contact details.
+- **Images**: none yet. Add them under `images/`, compressed, with
+  descriptive file names and `alt` text. Use only photos the owner has
+  rights to.
 
 ## Git
 
-- `main` is the default branch. Work on the branch you were assigned
-  and commit there; don't push to `main` or open pull requests unless
-  asked.
-- Write short, imperative commit messages (`Add hero section`,
-  `Style footer with flexbox`). Make small, focused commits.
+- `main` is the default branch. Commit on the assigned working branch;
+  don't push to `main` or open pull requests unless asked.
+- Short, imperative commit messages (`Add pricing section`).
